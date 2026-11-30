@@ -54970,3 +54970,69 @@ error: Please commit or stash them.
 2026-11-30 09:10:28 [turkistan] погода: часов в файле 1186
 2026-11-30 09:10:29 [zhezkazgan] погода: часов в файле 1186
 2026-11-30 09:10:29 [petropavl] погода: часов в файле 1186
+2026-11-30 09:10:40 github: отправлено
+2026-11-30 10:10:03 посты: повтор после ошибки Error('Page.goto: net::ERR_NAME_NOT_RESOLVED at http://ecodata.kz:3838/app_dem_visual/\nCall log:\n  - navigating to "http://ecodata.kz:3838/app_dem_visual/", waiting until "load"\n')
+2026-11-30 10:10:04 ОШИБКА посты: Error('Page.goto: net::ERR_NAME_NOT_RESOLVED at http://ecodata.kz:3838/app_dem_visual/\nCall log:\n  - navigating to "http://ecodata.kz:3838/app_dem_visual/", waiting until "load"\n')
+2026-11-30 10:10:34 ОШИБКА казгидромет: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-11-30 10:11:04 ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-11-30 10:11:35 [almaty] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-11-30 10:12:05 [astana] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-11-30 10:12:35 [aktobe] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-11-30 10:13:05 [aktau] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-11-30 10:13:35 [oral] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-11-30 10:14:05 [zko-east] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-11-30 10:14:35 [shymkent] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-11-30 10:15:05 [karaganda] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-11-30 10:15:35 [pavlodar] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-11-30 10:16:05 [oskemen] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-11-30 10:16:35 [semey] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-11-30 10:17:05 [kostanay] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-11-30 10:17:35 [taraz] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-11-30 10:18:05 [taldykorgan] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-11-30 10:18:35 [kyzylorda] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-11-30 10:19:05 [kokshetau] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-11-30 10:19:35 [turkistan] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-11-30 11:10:04 посты: повтор после ошибки Error('Page.goto: net::ERR_NAME_NOT_RESOLVED at http://ecodata.kz:3838/app_dem_visual/\nCall log:\n  - navigating to "http://ecodata.kz:3838/app_dem_visual/", waiting until "load"\n')
+2026-11-30 11:10:05 ОШИБКА посты: Error('Page.goto: net::ERR_NAME_NOT_RESOLVED at http://ecodata.kz:3838/app_dem_visual/\nCall log:\n  - navigating to "http://ecodata.kz:3838/app_dem_visual/", waiting until "load"\n')
+2026-11-30 11:10:35 ОШИБКА казгидромет: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-11-30 11:11:06 ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-11-30 11:11:36 [almaty] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-11-30 11:12:06 [astana] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-11-30 11:12:36 [aktobe] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-11-30 11:13:06 [aktau] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-11-30 11:13:36 [oral] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-11-30 11:14:06 [zko-east] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-11-30 11:14:36 [shymkent] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-11-30 11:15:06 [karaganda] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-11-30 11:15:36 [pavlodar] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-11-30 11:16:06 [oskemen] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-11-30 11:16:36 [semey] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-11-30 11:17:06 [kostanay] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-11-30 11:17:36 [taraz] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-11-30 11:18:06 [taldykorgan] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-11-30 11:18:36 [kyzylorda] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-11-30 11:19:06 [kokshetau] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-11-30 11:19:36 [turkistan] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-11-30 12:10:03 посты: повтор после ошибки Error('Page.goto: net::ERR_NAME_NOT_RESOLVED at http://ecodata.kz:3838/app_dem_visual/\nCall log:\n  - navigating to "http://ecodata.kz:3838/app_dem_visual/", waiting until "load"\n')
+2026-11-30 12:10:05 ОШИБКА посты: Error('Page.goto: net::ERR_NAME_NOT_RESOLVED at http://ecodata.kz:3838/app_dem_visual/\nCall log:\n  - navigating to "http://ecodata.kz:3838/app_dem_visual/", waiting until "load"\n')
+2026-11-30 12:10:35 ОШИБКА казгидромет: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-11-30 12:11:05 ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-11-30 12:11:35 [almaty] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-11-30 12:12:05 [astana] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-11-30 12:12:35 [aktobe] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-11-30 12:13:05 [aktau] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-11-30 12:13:36 [oral] погода: часов в файле 1189
+2026-11-30 12:13:37 [zko-east] погода: часов в файле 1189
+2026-11-30 12:13:38 [shymkent] погода: часов в файле 1189
+2026-11-30 12:13:39 [karaganda] погода: часов в файле 1189
+2026-11-30 12:13:41 [pavlodar] погода: часов в файле 1189
+2026-11-30 12:13:42 [oskemen] погода: часов в файле 1189
+2026-11-30 12:13:42 [semey] погода: часов в файле 1189
+2026-11-30 12:13:43 [kostanay] погода: часов в файле 1189
+2026-11-30 12:13:43 [taraz] погода: часов в файле 1189
+2026-11-30 12:13:44 [taldykorgan] погода: часов в файле 1189
+2026-11-30 12:13:44 [kyzylorda] погода: часов в файле 1189
+2026-11-30 12:13:45 [kokshetau] погода: часов в файле 1189
+2026-11-30 12:13:46 [turkistan] погода: часов в файле 1189
+2026-11-30 12:13:46 [zhezkazgan] погода: часов в файле 1189
+2026-11-30 12:13:47 [petropavl] погода: часов в файле 1189
