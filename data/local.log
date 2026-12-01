@@ -56504,3 +56504,48 @@ error: Please commit or stash them.
 2026-12-01 16:10:30 [turkistan] погода: часов в файле 1217
 2026-12-01 16:10:31 [zhezkazgan] погода: часов в файле 1217
 2026-12-01 16:10:32 [petropavl] погода: часов в файле 1217
+2026-12-01 16:10:45 github: отправлено
+2026-12-01 17:10:04 посты: повтор после ошибки Error('Page.goto: net::ERR_NAME_NOT_RESOLVED at http://ecodata.kz:3838/app_dem_visual/\nCall log:\n  - navigating to "http://ecodata.kz:3838/app_dem_visual/", waiting until "load"\n')
+2026-12-01 17:10:06 ОШИБКА посты: Error('Page.goto: net::ERR_NAME_NOT_RESOLVED at http://ecodata.kz:3838/app_dem_visual/\nCall log:\n  - navigating to "http://ecodata.kz:3838/app_dem_visual/", waiting until "load"\n')
+2026-12-01 17:10:36 ОШИБКА казгидромет: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-12-01 17:11:06 ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-12-01 17:11:36 [almaty] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-12-01 17:12:06 [astana] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-12-01 17:12:36 [aktobe] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-12-01 17:13:06 [aktau] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-12-01 17:13:36 [oral] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-12-01 17:14:06 [zko-east] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-12-01 17:14:36 [shymkent] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-12-01 17:15:06 [karaganda] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-12-01 17:15:36 [pavlodar] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-12-01 17:16:06 [oskemen] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-12-01 17:16:36 [semey] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-12-01 17:17:06 [kostanay] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-12-01 17:17:36 [taraz] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-12-01 17:18:06 [taldykorgan] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-12-01 17:18:36 [kyzylorda] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-12-01 17:19:06 [kokshetau] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-12-01 17:19:36 [turkistan] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-12-01 18:10:11 посты: повтор после ошибки Error('Page.goto: net::ERR_NAME_NOT_RESOLVED at http://ecodata.kz:3838/app_dem_visual/\nCall log:\n  - navigating to "http://ecodata.kz:3838/app_dem_visual/", waiting until "load"\n')
+2026-12-01 18:10:13 ОШИБКА посты: Error('Page.goto: net::ERR_NAME_NOT_RESOLVED at http://ecodata.kz:3838/app_dem_visual/\nCall log:\n  - navigating to "http://ecodata.kz:3838/app_dem_visual/", waiting until "load"\n')
+2026-12-01 18:10:44 ОШИБКА казгидромет: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-12-01 18:11:14 ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-12-01 18:11:44 [almaty] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-12-01 18:12:14 [astana] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-12-01 18:12:44 [aktobe] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-12-01 18:13:14 [aktau] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-12-01 18:13:44 [oral] погода: часов в файле 1219
+2026-12-01 18:13:45 [zko-east] погода: часов в файле 1219
+2026-12-01 18:13:45 [shymkent] погода: часов в файле 1219
+2026-12-01 18:13:46 [karaganda] погода: часов в файле 1219
+2026-12-01 18:13:47 [pavlodar] погода: часов в файле 1219
+2026-12-01 18:13:47 [oskemen] погода: часов в файле 1219
+2026-12-01 18:13:48 [semey] погода: часов в файле 1219
+2026-12-01 18:13:48 [kostanay] погода: часов в файле 1219
+2026-12-01 18:13:49 [taraz] погода: часов в файле 1219
+2026-12-01 18:13:49 [taldykorgan] погода: часов в файле 1219
+2026-12-01 18:13:50 [kyzylorda] погода: часов в файле 1219
+2026-12-01 18:13:51 [kokshetau] погода: часов в файле 1219
+2026-12-01 18:13:51 [turkistan] погода: часов в файле 1219
+2026-12-01 18:13:52 [zhezkazgan] погода: часов в файле 1219
+2026-12-01 18:13:53 [petropavl] погода: часов в файле 1219
