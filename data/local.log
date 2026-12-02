@@ -57644,3 +57644,27 @@ error: Please commit or stash them.
 2026-12-02 13:10:30 [turkistan] погода: часов в файле 1238
 2026-12-02 13:10:31 [zhezkazgan] погода: часов в файле 1238
 2026-12-02 13:10:31 [petropavl] погода: часов в файле 1238
+2026-12-02 13:10:53 github: отправлено
+2026-12-02 14:10:12 посты: повтор после ошибки Error('Page.goto: net::ERR_NAME_NOT_RESOLVED at http://ecodata.kz:3838/app_dem_visual/\nCall log:\n  - navigating to "http://ecodata.kz:3838/app_dem_visual/", waiting until "load"\n')
+2026-12-02 14:10:14 ОШИБКА посты: Error('Page.goto: net::ERR_NAME_NOT_RESOLVED at http://ecodata.kz:3838/app_dem_visual/\nCall log:\n  - navigating to "http://ecodata.kz:3838/app_dem_visual/", waiting until "load"\n')
+2026-12-02 14:10:44 ОШИБКА казгидромет: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-12-02 14:11:14 ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-12-02 14:11:44 [almaty] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-12-02 14:12:14 [astana] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-12-02 14:12:44 [aktobe] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-12-02 14:13:14 [aktau] ОШИБКА погода: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-12-02 14:13:45 [oral] погода: часов в файле 1239
+2026-12-02 14:13:46 [zko-east] погода: часов в файле 1239
+2026-12-02 14:13:47 [shymkent] погода: часов в файле 1239
+2026-12-02 14:13:48 [karaganda] погода: часов в файле 1239
+2026-12-02 14:13:49 [pavlodar] погода: часов в файле 1239
+2026-12-02 14:13:50 [oskemen] погода: часов в файле 1239
+2026-12-02 14:13:55 [semey] погода: часов в файле 1239
+2026-12-02 14:13:56 [kostanay] погода: часов в файле 1239
+2026-12-02 14:13:56 [taraz] погода: часов в файле 1239
+2026-12-02 14:13:57 [taldykorgan] погода: часов в файле 1239
+2026-12-02 14:13:58 [kyzylorda] погода: часов в файле 1239
+2026-12-02 14:13:59 [kokshetau] погода: часов в файле 1239
+2026-12-02 14:14:00 [turkistan] погода: часов в файле 1239
+2026-12-02 14:14:00 [zhezkazgan] погода: часов в файле 1239
+2026-12-02 14:14:01 [petropavl] погода: часов в файле 1239
