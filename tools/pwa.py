@@ -14,7 +14,9 @@ def icon(name, size, scale):
     d = ImageDraw.Draw(im)
     # төңкерілген тамшы (картадағы белгі сияқты)
     r, cx, cy, tip = 330 * scale, s / 2, s / 2 - 70 * scale, s / 2 + 420 * scale
-    d.polygon([(cx - r * .86, cy + r * .5), (cx, tip), (cx + r * .86, cy + r * .5)], fill="#ffffff")
+    k = r / (tip - cy)  # жанама нүктелер: шеті тегіс шығады
+    tx, ty = r * (1 - k * k) ** .5, cy + r * k
+    d.polygon([(cx - tx, ty), (cx, tip), (cx + tx, ty)], fill="#ffffff")
     d.ellipse([cx - r, cy - r, cx + r, cy + r], fill="#ffffff")
     font = ImageFont.truetype("arialbd.ttf", int(250 * scale))
     d.text((cx, cy), "ауа", font=font, fill="#0b4f7a", anchor="mm")
