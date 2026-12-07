@@ -26,4 +26,27 @@
   if (!navigator.onLine) offline(true);
   addEventListener('offline', () => offline(true));
   addEventListener('online', () => offline(false));
+
+  // батырма тек басты бет пен Атырау бетінде және браузер орнатуды ұсынғанда ғана шығады
+  if (!/(\/|index\.html|atyrau\.html)$/.test(location.pathname)) return;
+  let box = null;
+  const hide = () => { if (box) box.remove(); box = null; };
+  addEventListener('beforeinstallprompt', ev => {
+    ev.preventDefault();
+    try { if (sessionStorage.getItem('noInstall')) return; } catch (e) {}
+    hide();
+    box = document.createElement('div');
+    box.id = 'installBox';
+    box.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:2000;display:flex;gap:4px;background:#0b4f7a;border:2px solid #fff;border-radius:999px;box-shadow:0 6px 24px rgba(0,30,70,.4);white-space:nowrap';
+    const css = 'background:none;border:0;color:#fff;font:700 15px/1 inherit;font-family:inherit;min-height:44px;cursor:pointer;';
+    const go = document.createElement('button'), no = document.createElement('button');
+    go.type = no.type = 'button';
+    go.textContent = '📲 ' + T.btn; go.style.cssText = css + 'padding:0 8px 0 18px';
+    no.textContent = '✕'; no.setAttribute('aria-label', T.close); no.style.cssText = css + 'min-width:44px';
+    go.onclick = async () => { hide(); ev.prompt(); };
+    no.onclick = () => { hide(); try { sessionStorage.setItem('noInstall', '1'); } catch (e) {} };
+    box.append(go, no);
+    document.body.append(box);
+  });
+  addEventListener('appinstalled', hide);
 })();
