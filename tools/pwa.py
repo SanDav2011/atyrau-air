@@ -2,30 +2,38 @@
 Қолдану: python tools/pwa.py, содан кейін python tools/make_lang.py"""
 import sys
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 from make_lang import BUILT
 
+def mark():
+    """Негізгі логотип (img/logo-src.jpg): шеңбер сыртындағы ақ фон мөлдір болады, төртбұрышқа келтіріледі."""
+    im = Image.open(ROOT / "img" / "logo-src.jpg").convert("RGBA")
+    w, h = im.size
+    for xy in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)):
+        ImageDraw.floodfill(im, xy, (255, 255, 255, 0), thresh=40)
+    im = im.crop(im.getchannel("A").getbbox())
+    s = max(im.size)
+    sq = Image.new("RGBA", (s, s), (255, 255, 255, 0))
+    sq.paste(im, ((s - im.width) // 2, (s - im.height) // 2))
+    return sq
+
+LOGO = mark()
+
 def icon(name, size, scale):
-    s = 1024
-    im = Image.new("RGB", (s, s), "#0b4f7a")
-    d = ImageDraw.Draw(im)
-    # төңкерілген тамшы (картадағы белгі сияқты)
-    r, cx, cy, tip = 330 * scale, s / 2, s / 2 - 70 * scale, s / 2 + 420 * scale
-    k = r / (tip - cy)  # жанама нүктелер: шеті тегіс шығады
-    tx, ty = r * (1 - k * k) ** .5, cy + r * k
-    d.polygon([(cx - tx, ty), (cx, tip), (cx + tx, ty)], fill="#ffffff")
-    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill="#ffffff")
-    font = ImageFont.truetype("arialbd.ttf", int(250 * scale))
-    d.text((cx, cy), "ауа", font=font, fill="#0b4f7a", anchor="mm")
-    im.resize((size, size), Image.LANCZOS).save(ROOT / "img" / "pwa" / name)
+    # ақ фон: iOS мөлдір жерді қара етіп көрсетеді; maskable: шеті қиылады, сондықтан кішірек
+    im = Image.new("RGB", (size, size), "#ffffff")
+    m = LOGO.resize((int(size * scale),) * 2, Image.LANCZOS)
+    im.paste(m, ((size - m.width) // 2,) * 2, m)
+    im.save(ROOT / "img" / "pwa" / name, optimize=True)
 
 (ROOT / "img" / "pwa").mkdir(parents=True, exist_ok=True)
-icon("icon-192.png", 192, 1.0)
-icon("icon-512.png", 512, 1.0)
-icon("icon-maskable-512.png", 512, 0.75)  # maskable: шеті қиылады
+LOGO.resize((128, 128), Image.LANCZOS).save(ROOT / "img" / "logo.png", optimize=True)  # бет басындағы белгі
+icon("icon-192.png", 192, 0.96)
+icon("icon-512.png", 512, 0.96)
+icon("icon-maskable-512.png", 512, 0.78)
 
 HEAD = ('<link rel="manifest" href="manifest.webmanifest">\n'
         '<link rel="icon" type="image/png" href="img/pwa/icon-192.png">\n'

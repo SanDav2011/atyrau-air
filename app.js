@@ -2,6 +2,18 @@
 (() => {
   const me = document.currentScript.src;
   const lang = document.documentElement.lang;
+  // бет басындағы логотип: тар экранда жазу орнына тек белгі қалады
+  const brand = document.querySelector('a.brand');
+  if (brand) {
+    const logo = new Image(34, 34);
+    logo.src = new URL('img/logo.png', me).href;
+    logo.alt = '';
+    brand.setAttribute('aria-label', brand.getAttribute('aria-label') || brand.textContent.trim());
+    brand.prepend(logo);
+    const css = document.createElement('style');
+    css.textContent = 'a.brand{display:inline-flex!important;align-items:center;gap:8px;min-height:44px}a.brand img{border-radius:50%;background:#fff}@media (max-width:560px){a.brand{font-size:0!important;gap:0;margin-right:2px}a.brand img{width:28px;height:28px}}';
+    document.head.append(css);
+  }
   const T = ({
     kk: { off: 'Интернет жоқ: сақталған деректер көрсетіліп тұр. Уақытына қараңыз.', btn: 'Телефонға орнату', close: 'Жабу', ios: 'Орнату: Safari-де «Бөлісу» → «Басты экранға қосу»' },
     ru: { off: 'Нет интернета: показаны сохранённые данные. Смотрите на время.', btn: 'Установить на телефон', close: 'Закрыть', ios: 'Установить: в Safari «Поделиться» → «На экран „Домой“»' },
