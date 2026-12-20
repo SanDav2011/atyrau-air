@@ -3,9 +3,9 @@
 (() => {
   const base = document.currentScript.src;
   const T = {
-    kk: { toggle: 'Қоғамдық датчиктер (PM2,5)', note: 'Ресми пост емес, тексерілмеген. Қазіргі көрсеткіш.', by: 'Дерек берген', none: 'Жаңа дерек жоқ', fail: 'Дерек жүктелмеді', noname: 'Атаусыз датчик', unit: 'мкг/м³', at: 'Өлшенген уақыты', via: 'Дерек' },
-    ru: { toggle: 'Общественные датчики (PM2,5)', note: 'Не официальный пост, не проверено. Текущие показания.', by: 'Данные предоставил', none: 'Свежих данных нет', fail: 'Данные не загрузились', noname: 'Датчик без названия', unit: 'мкг/м³', at: 'Время замера', via: 'Данные' },
-    en: { toggle: 'Community sensors (PM2.5)', note: 'Not an official station, unverified. Current readings.', by: 'Data contributed by', none: 'No fresh data', fail: 'Data failed to load', noname: 'Unnamed sensor', unit: 'µg/m³', at: 'Measured at', via: 'Data' },
+    kk: { short: 'PM2,5 датчиктері', toggle: 'Қоғамдық датчиктер (PM2,5)', note: 'Ресми пост емес, тексерілмеген. Қазіргі көрсеткіш.', by: 'Дерек берген', none: 'Жаңа дерек жоқ', fail: 'Дерек жүктелмеді', noname: 'Атаусыз датчик', unit: 'мкг/м³', at: 'Өлшенген уақыты', via: 'Дерек' },
+    ru: { short: 'Датчики PM2,5', toggle: 'Общественные датчики (PM2,5)', note: 'Не официальный пост, не проверено. Текущие показания.', by: 'Данные предоставил', none: 'Свежих данных нет', fail: 'Данные не загрузились', noname: 'Датчик без названия', unit: 'мкг/м³', at: 'Время замера', via: 'Данные' },
+    en: { short: 'PM2.5 sensors', toggle: 'Community sensors (PM2.5)', note: 'Not an official station, unverified. Current readings.', by: 'Data contributed by', none: 'No fresh data', fail: 'Data failed to load', noname: 'Unnamed sensor', unit: 'µg/m³', at: 'Measured at', via: 'Data' },
   };
   const t = T[document.documentElement.lang] || T.kk;
   const h = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -29,9 +29,9 @@
     + `${s.by ? `${t.by}: ${link(s.url, s.by)}<br>` : ''}<small>${t.note}<br>${ATTR}</small>`;
 
   const css = document.createElement('style');
-  css.textContent = '.sensor-ctl{background:#fff;color:#111;border-radius:6px;padding:6px 9px;font-size:13px;max-width:230px;box-shadow:0 1px 5px rgba(0,0,0,.4)}'
+  css.textContent = '.sensor-ctl{background:#fff;color:#111;border-radius:6px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:5px 8px;font-size:13px;max-width:230px;box-shadow:0 1px 5px rgba(0,0,0,.4)}'
     + '@media(max-width:640px){.leaflet-bottom.leaflet-left .sensor-ctl{margin-bottom:42px}}'
-    + '.sensor-ctl label{cursor:pointer;display:flex;gap:6px;align-items:center}.sensor-ctl small{display:block;margin-top:3px;opacity:.75}'
+    + '.sensor-ctl label{cursor:pointer;display:flex;gap:6px;align-items:center}.sensor-ctl small{flex-basis:100%;opacity:.75}.sensor-ctl small[hidden],.sensor-ctl button[hidden]{display:none}.sensor-ctl button{border:0;background:none;color:#1d4ed8;font-size:18px;line-height:1;padding:2px 4px;cursor:pointer}'
     + '.sensor-mark{border:1px solid #fff;box-shadow:0 0 2px rgba(0,0,0,.6);opacity:.9}'
     + '#legend .sensor-toggle{cursor:pointer}#legend .sensor-toggle input{margin-right:6px;vertical-align:-2px}#legend .sensor-attr{flex-basis:100%;text-align:center;font-size:12px;opacity:.85}#legend .sensor-attr a{color:inherit}';
   document.head.appendChild(css);
@@ -41,12 +41,15 @@
     const layer = L.layerGroup();
     new (L.Control.extend({ options: { position: 'bottomleft' }, onAdd() {
       const box = L.DomUtil.create('div', 'sensor-ctl');
-      box.innerHTML = `<label><input type="checkbox"> ${t.toggle}</label><small hidden></small>`;
+      // түсіндірме жиналып тұрады, ⓘ батырмасымен ашылады (картаны жаппауы үшін)
+      box.innerHTML = `<label title="${t.toggle}"><input type="checkbox"> ${t.short}</label><button type="button" aria-label="${t.note}" aria-expanded="false" hidden>ⓘ</button><small hidden></small>`;
       L.DomEvent.disableClickPropagation(box); L.DomEvent.disableScrollPropagation(box);
-      const cb = box.querySelector('input'), msg = box.querySelector('small');
+      const cb = box.querySelector('input'), msg = box.querySelector('small'), more = box.querySelector('button');
+      const say = text => { msg.textContent = text; msg.hidden = !text; more.setAttribute('aria-expanded', String(!!text)); };
+      more.onclick = () => say(msg.hidden ? t.note : '');
       cb.onchange = async () => {
         layer.clearLayers();
-        msg.hidden = !cb.checked;
+        say(''); more.hidden = !cb.checked;
         if (!cb.checked) { layer.remove(); map.attributionControl.removeAttribution(ATTR); return; }
         try {
           const list = await load();
@@ -54,8 +57,8 @@
           layer.clearLayers();
           for (const s of list) L.marker([s.lat, s.lng], { icon: L.divIcon({ className: '', iconSize: [12, 12], html: `<div class="sensor-mark" style="width:12px;height:12px;background:${color(s.pm25)}"></div>` }), title: `${s.name}: PM2,5 ${s.pm25}`, zIndexOffset: -500 }).bindPopup(info(s)).addTo(layer);
           layer.addTo(map); map.attributionControl.addAttribution(ATTR);
-          msg.textContent = list.length ? t.note : t.none;
-        } catch { msg.textContent = t.fail; cb.checked = false; }
+          if (!list.length) say(t.none);
+        } catch { say(t.fail); cb.checked = false; more.hidden = true; }
       };
       return box;
     } }))().addTo(map);
