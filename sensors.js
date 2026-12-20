@@ -3,9 +3,9 @@
 (() => {
   const base = document.currentScript.src;
   const T = {
-    kk: { short: 'PM2,5', toggle: 'Қоғамдық датчиктер (PM2,5)', note: 'Ресми пост емес, тексерілмеген. Қазіргі көрсеткіш.', by: 'Дерек берген', none: 'Жаңа дерек жоқ', fail: 'Дерек жүктелмеді', noname: 'Атаусыз датчик', unit: 'мкг/м³', at: 'Өлшенген уақыты', via: 'Дерек' },
-    ru: { short: 'PM2,5', toggle: 'Общественные датчики (PM2,5)', note: 'Не официальный пост, не проверено. Текущие показания.', by: 'Данные предоставил', none: 'Свежих данных нет', fail: 'Данные не загрузились', noname: 'Датчик без названия', unit: 'мкг/м³', at: 'Время замера', via: 'Данные' },
-    en: { short: 'PM2.5', toggle: 'Community sensors (PM2.5)', note: 'Not an official station, unverified. Current readings.', by: 'Data contributed by', none: 'No fresh data', fail: 'Data failed to load', noname: 'Unnamed sensor', unit: 'µg/m³', at: 'Measured at', via: 'Data' },
+    kk: { short: 'PM2,5', toggle: 'Қоғамдық датчиктер (PM2,5)', social: 'Әлеуметтік датчиктер', note: 'Ресми пост емес, тексерілмеген. Қазіргі көрсеткіш.', by: 'Дерек берген', none: 'Жаңа дерек жоқ', fail: 'Дерек жүктелмеді', noname: 'Атаусыз датчик', unit: 'мкг/м³', at: 'Өлшенген уақыты', via: 'Дерек' },
+    ru: { short: 'PM2,5', toggle: 'Общественные датчики (PM2,5)', social: 'Общественные датчики', note: 'Не официальный пост, не проверено. Текущие показания.', by: 'Данные предоставил', none: 'Свежих данных нет', fail: 'Данные не загрузились', noname: 'Датчик без названия', unit: 'мкг/м³', at: 'Время замера', via: 'Данные' },
+    en: { short: 'PM2.5', toggle: 'Community sensors (PM2.5)', social: 'Community sensors', note: 'Not an official station, unverified. Current readings.', by: 'Data contributed by', none: 'No fresh data', fail: 'Data failed to load', noname: 'Unnamed sensor', unit: 'µg/m³', at: 'Measured at', via: 'Data' },
   };
   const t = T[document.documentElement.lang] || T.kk;
   const h = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -29,39 +29,39 @@
     + `${s.by ? `${t.by}: ${link(s.url, s.by)}<br>` : ''}<small>${t.note}<br>${ATTR}</small>`;
 
   const css = document.createElement('style');
-  css.textContent = '.sensor-ctl{background:#fff;color:#111;border-radius:6px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:5px 8px;font-size:13px;max-width:230px;box-shadow:0 1px 5px rgba(0,0,0,.4)}'
-    + '@media(max-width:640px){.leaflet-bottom.leaflet-left .sensor-ctl{margin-bottom:42px}}'
-    + '.sensor-ctl label{cursor:pointer;display:flex;gap:6px;align-items:center}.sensor-ctl small{flex-basis:100%;opacity:.75}.sensor-ctl small[hidden],.sensor-ctl button[hidden]{display:none}.sensor-ctl button{border:0;background:none;color:#1d4ed8;font-size:18px;line-height:1;padding:2px 4px;cursor:pointer}'
+  css.textContent = '.sensor-btn{background:#fff;color:#c2410c;border:2px solid #f97316;font-weight:700}.sensor-btn:hover{background:#fff7ed}'
+    + '.sensor-btn.on,.sensor-btn.on:hover{background:#f97316;color:#fff}.sensor-note{flex-basis:100%;font-size:13px;color:#9a3412}.sensor-note[hidden]{display:none}'
     + '.sensor-mark{border:1px solid #fff;box-shadow:0 0 2px rgba(0,0,0,.6);opacity:.9}'
     + '#legend .sensor-toggle{cursor:pointer}#legend .sensor-toggle input{margin-right:6px;vertical-align:-2px}#legend .sensor-attr{flex-basis:100%;text-align:center;font-size:12px;opacity:.85}#legend .sensor-attr a{color:inherit}';
   document.head.appendChild(css);
 
-  if (typeof L !== 'undefined' && typeof map !== 'undefined') {
-    // қала картасы (Leaflet): шаршы белгілер
+  const pols = document.getElementById('pollutants');
+  if (typeof L !== 'undefined' && typeof map !== 'undefined' && pols) {
+    // қала картасы: қосқыш «Зат» батырмаларының қатарында тұрады, картада шаршы белгілер
     const layer = L.layerGroup();
-    new (L.Control.extend({ options: { position: 'bottomleft' }, onAdd() {
-      const box = L.DomUtil.create('div', 'sensor-ctl');
-      // түсіндірме жиналып тұрады, ⓘ батырмасымен ашылады (картаны жаппауы үшін)
-      box.innerHTML = `<label title="${t.toggle}"><input type="checkbox"> ${t.short}</label><button type="button" aria-label="${t.note}" aria-expanded="false" hidden>ⓘ</button><small hidden></small>`;
-      L.DomEvent.disableClickPropagation(box); L.DomEvent.disableScrollPropagation(box);
-      const cb = box.querySelector('input'), msg = box.querySelector('small'), more = box.querySelector('button');
-      const say = text => { msg.textContent = text; msg.hidden = !text; more.setAttribute('aria-expanded', String(!!text)); };
-      more.onclick = () => say(msg.hidden ? t.note : '');
-      cb.onchange = async () => {
+    // #pollutants ішін бет қайта жазады, сондықтан батырма оның сыртында, бірақ бір қатарда
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px';
+    pols.before(row); row.appendChild(pols); pols.style.display = 'contents';
+    row.insertAdjacentHTML('beforeend', `<button type="button" class="sensor-btn" style="order:1" title="${t.social}" aria-pressed="false">${t.short}</button><div class="sensor-note" style="order:2" aria-live="polite" hidden></div>`);
+    const btn = row.querySelector('.sensor-btn'), msg = row.querySelector('.sensor-note');
+    const say = text => { msg.textContent = text; msg.hidden = !text; };
+    let on = false;
+    const set = v => { on = v; btn.classList.toggle('on', v); btn.setAttribute('aria-pressed', String(v)); };
+    btn.onclick = async () => {
+      set(!on);
+      layer.clearLayers();
+      if (!on) { say(''); layer.remove(); map.attributionControl.removeAttribution(ATTR); return; }
+      say(`${t.social}. ${t.note}`);
+      try {
+        const list = await load();
+        if (!on) return;
         layer.clearLayers();
-        say(''); more.hidden = !cb.checked;
-        if (!cb.checked) { layer.remove(); map.attributionControl.removeAttribution(ATTR); return; }
-        try {
-          const list = await load();
-          if (!cb.checked) return;
-          layer.clearLayers();
-          for (const s of list) L.marker([s.lat, s.lng], { icon: L.divIcon({ className: '', iconSize: [12, 12], html: `<div class="sensor-mark" style="width:12px;height:12px;background:${color(s.pm25)}"></div>` }), title: `${s.name}: PM2,5 ${s.pm25}`, zIndexOffset: -500 }).bindPopup(info(s)).addTo(layer);
-          layer.addTo(map); map.attributionControl.addAttribution(ATTR);
-          if (!list.length) say(t.none);
-        } catch { say(t.fail); cb.checked = false; more.hidden = true; }
-      };
-      return box;
-    } }))().addTo(map);
+        for (const s of list) L.marker([s.lat, s.lng], { icon: L.divIcon({ className: '', iconSize: [12, 12], html: `<div class="sensor-mark" style="width:12px;height:12px;background:${color(s.pm25)}"></div>` }), title: `${s.name}: PM2,5 ${s.pm25}`, zIndexOffset: -500 }).bindPopup(info(s)).addTo(layer);
+        layer.addTo(map); map.attributionControl.addAttribution(ATTR);
+        if (!list.length) say(`${t.social}. ${t.none}`);
+      } catch { set(false); say(t.fail); }
+    };
     return;
   }
 
