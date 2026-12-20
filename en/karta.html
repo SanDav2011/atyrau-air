@@ -277,6 +277,7 @@ function renderPoints() {
       el('path', { d: `M${x + Math.sin(to) * 9},${y - Math.cos(to) * 9}L${ax},${ay}M${ax},${ay}L${ax - Math.sin(to - .5) * 6},${ay + Math.cos(to - .5) * 6}M${ax},${ay}L${ax - Math.sin(to + .5) * 6},${ay + Math.cos(to + .5) * 6}`, class: 'wind' }, g);
     }
   }
+  if (window.drawSensors) window.drawSensors(detail); // қоғамдық датчиктер қабаты (sensors.js)
 }
 function showTip(text, e) { const t = $('#tip'); t.textContent = text; t.style.left = (e.clientX + 14) + 'px'; t.style.top = (e.clientY + 10) + 'px'; t.style.opacity = 1; }
 function hideTip() { $('#tip').style.opacity = 0; }
@@ -455,6 +456,7 @@ requestAnimationFrame(loop);
 </script>
 <p class="lic" style="text-align:center;color:var(--muted,#5b6b82);font-size:13px;padding:8px 16px 4px;margin:0">© 2026 Kazakhstan Air · Materials under CC BY 4.0, please credit the source · <a href="about.html#license">License and data</a> · <a href="ai.html">For AI and developers</a></p>
 <script data-goatcounter="https://atyrau-air.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../sensors.js"></script>
 <script src="../app.js"></script>
 </body>
 </html>
