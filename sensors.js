@@ -3,9 +3,9 @@
 (() => {
   const base = document.currentScript.src;
   const T = {
-    kk: { toggle: 'Қоғамдық датчиктер (PM2,5)', note: 'Ресми пост емес, тексерілмеген. Қазіргі көрсеткіш.', by: 'Дерек берген', none: 'Жаңа дерек жоқ', fail: 'Дерек жүктелмеді', unit: 'мкг/м³', at: 'Өлшенген уақыты', via: 'Дерек' },
-    ru: { toggle: 'Общественные датчики (PM2,5)', note: 'Не официальный пост, не проверено. Текущие показания.', by: 'Данные предоставил', none: 'Свежих данных нет', fail: 'Данные не загрузились', unit: 'мкг/м³', at: 'Время замера', via: 'Данные' },
-    en: { toggle: 'Community sensors (PM2.5)', note: 'Not an official station, unverified. Current readings.', by: 'Data contributed by', none: 'No fresh data', fail: 'Data failed to load', unit: 'µg/m³', at: 'Measured at', via: 'Data' },
+    kk: { toggle: 'Қоғамдық датчиктер (PM2,5)', note: 'Ресми пост емес, тексерілмеген. Қазіргі көрсеткіш.', by: 'Дерек берген', none: 'Жаңа дерек жоқ', fail: 'Дерек жүктелмеді', noname: 'Атаусыз датчик', unit: 'мкг/м³', at: 'Өлшенген уақыты', via: 'Дерек' },
+    ru: { toggle: 'Общественные датчики (PM2,5)', note: 'Не официальный пост, не проверено. Текущие показания.', by: 'Данные предоставил', none: 'Свежих данных нет', fail: 'Данные не загрузились', noname: 'Датчик без названия', unit: 'мкг/м³', at: 'Время замера', via: 'Данные' },
+    en: { toggle: 'Community sensors (PM2.5)', note: 'Not an official station, unverified. Current readings.', by: 'Data contributed by', none: 'No fresh data', fail: 'Data failed to load', noname: 'Unnamed sensor', unit: 'µg/m³', at: 'Measured at', via: 'Data' },
   };
   const t = T[document.documentElement.lang] || T.kk;
   const h = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -21,7 +21,7 @@
     if (!cache) {
       const r = await fetch(new URL('data/sensors.json?t=' + Date.now(), base));
       if (!r.ok) throw new Error(r.status);
-      cache = (await r.json()).sensors;
+      cache = (await r.json()).sensors.map(s => ({ ...s, name: s.name || t.noname }));
     }
     return cache.filter(s => Date.now() - Date.parse(s.time) < 2 * 3600e3);
   }
@@ -66,20 +66,22 @@
   const legend = document.getElementById('legend');
   if (!legend || typeof renderPoints !== 'function') return;
   legend.insertAdjacentHTML('beforeend', `<label class="sensor-toggle"><input type="checkbox">■ ${t.toggle}</label><span class="sensor-attr" hidden>${t.note} ${ATTR}</span>`);
-  const cb = legend.querySelector('.sensor-toggle input'), attr = legend.querySelector('.sensor-attr');
+  const cb = legend.querySelector('.sensor-toggle input'), attr = legend.querySelector('.sensor-attr'), full = attr.innerHTML;
   let list = [];
   window.drawSensors = detail => {
     if (!cb.checked || !detail) return;
     for (const s of list) {
       const [x, y] = toScreen(s.lng, s.lat);
       if (x < 0 || y < 0 || x > MW || y > MH) continue;
-      const r = el('rect', { x: x - 4, y: y - 4, width: 8, height: 8, fill: color(s.pm25), stroke: '#fff', 'stroke-width': 1 }, pts);
+      const r = el('rect', { x: x - 4, y: y - 4, width: 8, height: 8, fill: color(s.pm25), stroke: '#fff', 'stroke-width': 1 });
+      pts.insertBefore(r, pts.firstChild); // қалалар үстінде қалсын
       const show = e => showTip(`■ ${s.name} · PM2,5 ${s.pm25} ${t.unit} · ${hhmm(new Date(s.time))}${s.by ? ' · ' + s.by : ''}`, e);
       r.addEventListener('mousemove', show); r.addEventListener('click', show); r.addEventListener('mouseleave', hideTip);
     }
   };
   cb.onchange = async () => {
     attr.hidden = !cb.checked;
+    attr.innerHTML = full;
     if (cb.checked) try { list = await load(); } catch { list = []; cb.checked = false; attr.textContent = t.fail; }
     hideTip(); applyView();
   };

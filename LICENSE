@@ -23,7 +23,8 @@ Permission requests: Instagram @roman.d.m
 
 THIRD-PARTY DATA
 Data and services from third parties (Kazhydromet, Open-Meteo, OpenStreetMap
-contributors, Esri map tiles and others) are NOT covered by this notice. They
+contributors, Esri map tiles, AirGradient community sensors in
+data/sensors.json under CC BY-SA 4.0, and others) are NOT covered by this notice. They
 remain subject to the terms of their respective owners.
 
 THE SITE AND ITS DATA ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
