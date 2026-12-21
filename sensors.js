@@ -23,7 +23,8 @@
       if (!r.ok) throw new Error(r.status);
       cache = (await r.json()).sensors.map(s => ({ ...s, name: s.name || t.noname }));
     }
-    return cache.filter(s => Date.now() - Date.parse(s.time) < 2 * 3600e3);
+    // GitHub cron үзіліспен жұмыс істейді (3–7 сағат), сондықтан 12 сағатқа дейінгі өлшем көрсетіледі (уақыты попапта)
+    return cache.filter(s => Date.now() - Date.parse(s.time) < 12 * 3600e3);
   }
   const info = s => `<b>${h(s.name)}</b><br>PM2,5: <b>${h(s.pm25)}</b> ${t.unit}<br>${t.at}: ${hhmm(new Date(s.time))}<br>`
     + `${s.by ? `${t.by}: ${link(s.url, s.by)}<br>` : ''}<small>${t.note}<br>${ATTR}</small>`;
