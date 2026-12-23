@@ -189,6 +189,9 @@
   .side { display: grid; gap: 12px; align-content: start; }
   .station-label { background: none; border: 0; box-shadow: none; padding: 0; font-weight: 700; font-size: 13px; color: #fff; text-shadow: 0 0 2px #000, 0 0 2px #000; }
   .station-label::before { display: none; }
+  .manual-icon { background: none; border: 0; }
+  .manual-icon span { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 36px; height: 32px; box-sizing: border-box; border: 2px solid #fff; border-radius: 6px; color: #10233f; line-height: 1.1; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
+  .manual-icon b { font-size: 13px; } .manual-icon i { font-size: 9px; font-style: normal; }
   .info { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%;
           background: var(--accent); color: #fff; font: italic 700 14px/1 Georgia, serif; cursor: help; vertical-align: 1px; margin-left: 4px; }
   .info .tip { display: none; position: absolute; right: -8px; top: 22px; z-index: 2000; width: min(300px, 80vw); background: #1d2330; color: #fff;
@@ -606,6 +609,23 @@ function paintDrop(d, soft) {
   el.classList.add('fade');
   setTimeout(set, 350);
 }
+// қолмен өлшейтін бекеттер: тәулігіне бір мән — сағаттық шкалаға, модельге кірмейді, бөлек белгімен көрсетіледі
+const manual = {};
+const MANUAL_DAYS = 7;
+// сағаттық дөңгелектерден (overlayPane, 400) төмен тұрсын — кіші экранда оларды жаппайды
+map.createPane('manual').style.zIndex = 390;
+// бір орындағы бекеттер бірін-бірі жаппасын: тек экранда көлденең ажыратамыз (координат өзгермейді)
+function spread(group) {
+  if (!group) return;
+  const ms = group.getLayers().filter(m => m.base), z = map.getZoom(), gap = group === dropLayer ? curTier.w * 0.8 : 38;
+  for (const m of ms) {
+    const twins = ms.filter(o => Math.abs(o.base.lat - m.base.lat) < 4e-4 && Math.abs(o.base.lng - m.base.lng) < 6e-4);
+    if (twins.length < 2) continue;
+    const dx = (twins.indexOf(m) - (twins.length - 1) / 2) * gap;
+    m.setLatLng(map.unproject(map.project(m.base, z).add([dx, 0]), z));
+  }
+}
+
 function renderHouse() {
   if (!dropLayer) dropLayer = L.layerGroup().addTo(map);
   dropLayer.clearLayers(); dropList = [];
@@ -629,15 +649,17 @@ function renderHouse() {
     const icon = L.divIcon({ className: 'drop-icon', html: '', iconSize: [curTier.w, curTier.h], iconAnchor: [curTier.w / 2, Math.round(curTier.h + 14 * curTier.w / 64)] });
     const m = L.marker([s.lat, s.lng], { icon, keyboard: true, bubblingMouseEvents: false, zIndexOffset: 1000 + Math.round(items[0].r * 10) + (s === selected ? 5000 : 0) })
       .on('click', () => { selected = s; renderChart(); }).addTo(dropLayer);
+    m.base = m.getLatLng();
     m.getElement()?.addEventListener('keydown', e => { if (e.key === ' ') { e.preventDefault(); m.fire('click'); } });
     const d = { s, items, m };
     dropList.push(d);
     paintDrop(d, false);
   }
+  spread(dropLayer);
   if (!animPaused && dropList.some(d => d.items.length > 1)) dropTimer = setInterval(() => { dropTick++; dropList.forEach(d => d.items.length > 1 && paintDrop(d, true)); }, 3500);
 }
 
-map.on('zoomend', () => { if (dropTier() !== curTier && hours.length) renderHouse(); }); // деңгей ауысқанда ғана қайта сызылады
+map.on('zoomend', () => { if (dropTier() !== curTier && hours.length) renderHouse(); else spread(dropLayer); spread(layer); }); // деңгей ауысқанда ғана қайта сызылады
 new (L.Control.extend({ options: { position: 'topleft' }, onAdd() {
   const b = L.DomUtil.create('button', 'anim-btn leaflet-bar'); b.type = 'button';
   const sync = () => {
@@ -655,6 +677,11 @@ async function init() {
   // только почасовые замеры; ручные посты (одна дата в сутки) в почасовой шкале не участвуют
   const hourSet = new Set();
   for (const r of rows) {
+    if (/^\d{4}-\d{2}-\d{2}$/.test(r.measured_at) && /^[A-Za-z0-9.,() _-]{1,20}$/.test(r.pollutant)) {
+      const mp = manual[r.lat + '|' + r.lng] ??= { name: r.station.replace(/\s*\(.*\)$/, '') + ' (қолмен)', address: r.address, lat: +r.lat, lng: +r.lng, data: {} };
+      (mp.data[r.pollutant] ??= {})[r.measured_at] = +r.value;
+      continue;
+    }
     if (!/\d{2}:\d{2}:\d{2}$/.test(r.measured_at)) continue;
     // істен шыққан бекеттер: замер алынған уақыттан 2 тәуліктен ескі болса — өткізіп жібереміз
     if (new Date(r.fetched_at_utc) - new Date(r.measured_at.replace(' ', 'T') + '+05:00') > 2 * 864e5) continue;
@@ -744,7 +771,7 @@ function render() {
     if (!series) continue;
     const raw = series[h], v = val(s, pollutant, h), stuck = raw != null && v == null;
     if (v != null) list.push({ s, v });
-    L.circleMarker([s.lat, s.lng], { bubblingMouseEvents: false, radius: v == null ? 6 : 9 + Math.min(12, lim ? v / lim * 4 : 0), color: stuck ? '#6b7280' : '#fff', weight: 2,
+    const cm = L.circleMarker([s.lat, s.lng], { bubblingMouseEvents: false, radius: v == null ? 6 : 9 + Math.min(12, lim ? v / lim * 4 : 0), color: stuck ? '#6b7280' : '#fff', weight: 2,
         dashArray: stuck ? '3 2' : null, fillColor: colorFor(v), fillOpacity: v == null ? .5 : .9 })
       .bindTooltip(stuck ? `⚠${raw}` : v == null ? esc(s.name) : String(v), { permanent: raw != null, direction: 'center', className: 'station-label' })
       .bindPopup(`<b>${esc(s.name)}</b>${s.owner ? ` · ${s.owner}` : ''}<br>${esc(s.address)}<br>${pollutant}: <b>${raw ?? 'дерек жоқ'}</b> мкг/м³` +
@@ -753,7 +780,19 @@ function render() {
                : lim && v != null ? ` (${(v / lim).toFixed(1)} × шекті мән)` : ''))
       .on('click', () => { selected = s; renderChart(); })
       .addTo(layer);
+    cm.base = cm.getLatLng();
   }
+  const day = h?.slice(0, 10);
+  for (const s of day ? Object.values(manual) : []) {
+    const d = Object.keys(s.data[pollutant] ?? {}).filter(x => x <= day).sort().at(-1);
+    if (!d || Date.parse(day) - Date.parse(d) > MANUAL_DAYS * 864e5) continue;
+    const v = s.data[pollutant][d], dm = `${d.slice(8)}.${d.slice(5, 7)}`;
+    const mm = L.marker([s.lat, s.lng], { pane: 'manual', bubblingMouseEvents: false, title: s.name, icon: L.divIcon({ className: 'manual-icon', iconSize: [36, 32], iconAnchor: [18, 16], html: `<span style="background:${colorFor(v)}"><b>${v}</b><i>${dm}</i></span>` }) })
+      .bindPopup(`<b>${esc(s.name)}</b><br>${esc(s.address)}<br>${pollutant}: <b>${v}</b> мкг/м³<br>Қолмен алынған сынама, күні: ${dm}. Сағаттық шкала мен талдауға кірмейді.`)
+      .addTo(layer);
+    mm.base = mm.getLatLng();
+  }
+  spread(layer);
   list.sort((a, b) => b.v - a.v);
   $('#top').innerHTML = list.slice(0, 6).map(x => `<li>${esc(x.s.name)}${x.s.owner ? ` <span class="muted">(${x.s.owner})</span>` : ''} — <b>${x.v}</b></li>`).join('') || '<span class="muted">Бұл сағатта дерек жоқ</span>';
   [...$('#top').children].forEach((li, i) => li.onclick = () => { selected = list[i].s; map.setView([selected.lat, selected.lng], 14); renderChart(); });
